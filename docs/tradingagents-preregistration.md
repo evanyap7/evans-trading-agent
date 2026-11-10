@@ -14,8 +14,16 @@ information available on the call date?
 - Universe (frozen, 40 symbols, the first 40 EQUITY entries of `config/universe.yaml` with GOOG dropped as a duplicate of
   GOOGL): AAPL MSFT NVDA AMD AVGO QCOM TSM INTC MU ARM PLTR SMCI CRM ORCL ADBE NOW PANW CRWD SNOW AMZN TSLA GOOGL NFLX
   META DIS NKE SBUX TGT HD COST WMT JPM V MA GS MS PYPL COIN BA CAT.
-- Cadence: each symbol is called once per 20 trading days, staggered at about 10 symbols a week, so no two calls on the
-  same symbol overlap and every call is independent.
+- Cadence: a daily job on trading days calls the 2 symbols that have waited longest, about 10 a week. A symbol is due
+  again only once more than 28 calendar days (20 trading days) have passed since its last call, so no two calls on the
+  same symbol overlap and every call is independent. All 40 symbols cycle in about a month.
+- Isolation: TradingAgents runs in its own environment (`shadow/tradingagents`) because it needs `cryptography>=42`, which
+  conflicts with the Webull SDK on Python 3.11. It is called as a subprocess that returns the rating as JSON.
+- Memory: TradingAgents keeps a memory log that later runs read. It is left on as the authors ship it, and pointed at
+  `state/trading_agents/memory.md` so it never touches `~/.tradingagents`.
+- Initial models (amended 2026-11-10, before any logged call): `claude-sonnet-5-5` for the deep tier, `claude-haiku-5-5`
+  for the quick tier, one debate round and one risk round. The cost section below can still change these before the
+  first logged call.
 - Log: hash-chained `state/trading_agents/ledger.db`, the same tamper check as the other ledgers. Per call: date, symbol,
   the raw rating string, the mapped direction, stock and SPY price at call time, TradingAgents commit, model names,
   config, token usage and cost.

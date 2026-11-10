@@ -1,0 +1,12 @@
+# Isolated environment for TradingAgents. It needs cryptography>=42 and pandas 3, which conflict with the Webull SDK
+# in the main project on Python 3.11, and keeping it apart means it can never import a broker module.
+[project]
+name = "ta-shadow-runner"
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "tradingagents @ git+https://github.com/TauricResearch/TradingAgents.git@9fa1196fffbcfd9de5146d2dd2869df84ab99838",
+]
+
+[tool.uv]
+package = false

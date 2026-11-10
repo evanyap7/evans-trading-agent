@@ -148,6 +148,9 @@ def main(argv: list[str] | None = None) -> None:
     ad.add_argument("--force", action="store_true", help="run again even if today's digest was already sent")
     sub.add_parser("advise-check", help="Telegram a warning if today's advisor digest was not sent (second launchd job)")
     sub.add_parser("advise-score", help="score the advisor prediction log against the pre-registered pass bar")
+    ta = sub.add_parser("ta-shadow", help="shadow-run TradingAgents on the symbols due today; places no orders")
+    ta.add_argument("--measure", metavar="SYMBOL", help="one real run to measure cost and latency; logs nothing")
+    sub.add_parser("ta-score", help="score the TradingAgents shadow log against its pre-registered pass bar")
     pr = sub.add_parser("probe")
     pr.add_argument("--symbol", default="SPY")
     sub.add_parser("status")
@@ -226,6 +229,22 @@ def main(argv: list[str] | None = None) -> None:
         from . import advisor_score
 
         advisor_score.run(Ledger(settings.state_dir / "advisor" / "ledger.db"))
+    elif args.cmd in ("ta-shadow", "ta-score"):
+        from datetime import date
+
+        from . import ta_shadow
+
+        ta_dir = settings.state_dir / "trading_agents"
+        ta_dir.mkdir(parents=True, exist_ok=True)
+        if args.cmd == "ta-score":
+            ta_shadow.run_score(Ledger(ta_dir / "ledger.db"))
+        elif args.measure:
+            print(json.dumps(ta_shadow.run_subprocess(args.measure, date.today().isoformat(), ta_dir), indent=2))
+        else:
+            res = ta_shadow.run_once(Ledger(ta_dir / "ledger.db"), date.today(),
+                                     lambda s, d: ta_shadow.run_subprocess(s, d, ta_dir))
+            print(res)
+            sys.exit(1 if res["errors"] else 0)
     elif args.cmd in ("research", "execute", "monitor", "tick", "morning-report", "trade-now"):
         socket.setdefaulttimeout(NETWORK_TIMEOUT_SECONDS)
         lock_dir = settings.state_dir / args.broker if args.broker in ("sim", "paper") else settings.state_dir
