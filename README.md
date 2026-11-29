@@ -59,7 +59,7 @@ The agent only proposes `OPEN`, `CLOSE` or `NO_TRADE`. Deterministic code verifi
 | Audit | Append-only, hash-chained SQLite ledger with a tamper check |
 | Fail-safe | Reconciliation, auto and manual kill switch, drawdown breaker |
 
-About 7,500 lines of Python and **209 tests**, run offline in CI on every push.
+About 7,500 lines of Python and **279 tests**, run offline in CI on every push.
 
 ## Portfolio advisor (read-only)
 
@@ -107,7 +107,7 @@ The sweep is mostly market beta. Backtests here are optimistic: today's universe
 ```bash
 uv sync --extra webull
 cp .env.example .env                           # fill in yourself; never paste keys into a chat
-uv run pytest                                  # 209 passing, no credentials needed
+uv run pytest                                  # 279 passing, no credentials needed
 uv run trading-agent research --broker sim     # offline dry run on synthetic data
 uv run trading-agent quant-research            # the walk-forward study
 uv run trading-agent backtest --start 2024-01-02
