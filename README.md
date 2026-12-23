@@ -17,6 +17,7 @@ The project started as one question: is there an edge here, and how would I know
 | Classic quant signals | Do momentum, reversal, low-vol or trend following beat buy-and-hold out of sample? | **No.** Deflated Sharpe 0.05 to 0.65, all below the ~0.95 bar. Trend following cut risk (a third of the volatility, half the drawdown), not return. | [report](docs/quant-research-report.md) |
 | Insider buying | Do SEC Form 4 open-market purchases predict returns? | **No usable edge.** Small raw effect, mostly survivorship and noise, gone after sizing, stops and risk limits. | [study](docs/insider-signal-study.md) |
 | LLM agent | Does a Claude agent (Haiku screen, Opus proposal) beat a free momentum baseline? | **No.** Sharpe lead of 0.03 (noise), lower win rate, about $27 a year in API cost. Removed. | [backtest](docs/backtest-llm-vs-baseline-2024.md) |
+| Core with trend filter | Does a slow trend filter on half the equity of a static stock, Treasury, gold and T-bill core cut drawdowns at a bounded cost? | **No, by its own pre-registered bar.** Worst drawdown 18% against 32%, but the gain is mostly 2008, it cost 1.5 points a year since 2009 (limit 1.0), and its timing was not distinguishable from luck (p = 0.11). The static core is the default. | [result](docs/core-trend-report.md), [pre-registration](docs/core-trend-preregistration.md) |
 | Momentum baseline | Does the live rule set beat SPY? | **Matches it.** +66.8% vs +70.1% over 2022 to 2026 at roughly half the drawdown. | same reports |
 
 ### How I made the negative result trustworthy
@@ -104,6 +105,7 @@ cp .env.example .env                           # fill in yourself; never paste k
 uv run pytest                                  # 279 passing, no credentials needed
 uv run trading-agent research --broker sim     # offline dry run on synthetic data
 uv run trading-agent quant-research            # the walk-forward study
+uv run trading-agent quant-research --strategy core-trend   # static core vs trend filter, with Monte Carlo
 uv run trading-agent backtest --start 2024-01-02
 ```
 
