@@ -2,7 +2,7 @@
 # The agent cannot write this file; its hash is recorded with every risk decision.
 
 live_trading:
-  enabled: true               # real orders need: this true + WEBULL_ENVIRONMENT=prod + TRADING_MODE=broker
+  enabled: false              # real orders need: this true + WEBULL_ENVIRONMENT=prod + TRADING_MODE=broker
   allowed_instruments: [EQUITY, ETF]
   permit_shorting: false       # flip to true after shadow-mode validation of short pipeline
   permit_margin: false
