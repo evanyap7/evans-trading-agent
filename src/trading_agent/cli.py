@@ -190,8 +190,9 @@ def main(argv: list[str] | None = None) -> None:
     db_bars.add_argument("--dataset", default=None, help="Databento dataset, default EQUS.SUMMARY")
 
     qr = sub.add_parser("quant-research", help="walk-forward test of the cross-sectional signals with luck-adjusted statistics")
-    qr.add_argument("--strategy", choices=["cross-section", "trend"], default="cross-section",
-                    help="cross-section: long/short stock ranking; trend: time-series momentum on the ETF set")
+    qr.add_argument("--strategy", choices=["cross-section", "trend", "core-trend"], default="cross-section",
+                    help="cross-section: long/short stock ranking; trend: time-series momentum on the ETF set; "
+                         "core-trend: the pre-registered static core with trend-gated equity")
     qr.add_argument("--diversified", action="store_true",
                     help="trend only: add the pre-registered bond/commodity/dollar/ex-US ETFs to the universe ETFs")
     qr.add_argument("--start", type=_date, default=None, help="first trading day (default: 6 years ago, 10 for trend)")
@@ -325,9 +326,25 @@ def _quant_research(args, settings) -> None:
     from .quant.research import build_closes, research_report
     from .quant.trend import DIVERSIFIERS, PRIOR_TRIALS, PRIOR_TRIALS_AFTER_UNIVERSE_TEST, trend_report
 
+    end = args.end or date.today() - timedelta(days=1)
+    if args.strategy == "core-trend":
+        from .quant.core_trend import DATA_START, SYMBOLS, core_trend_report
+
+        print("loading daily bars for the core-trend study ...")
+        closes = build_closes(load_bars(list(SYMBOLS.values()), args.start or DATA_START, end,
+                                        settings.state_dir / "backtest_cache"))
+        closes = closes.rename(columns={v: k for k, v in SYMBOLS.items()})
+        report = core_trend_report(closes[["equity", "bonds", "gold"]], closes["tbill"].dropna(), closes["sleeve"])
+        out = args.out or settings.state_dir / "quant"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "core_trend_report.json").write_text(json.dumps(report, indent=2, default=str))
+        if args.start:
+            print("NOTE: --start changes the sample; this is not the registered run")
+        print(json.dumps({k: report[k] for k in ("data", "sample", "stats", "criteria", "verdict")}, indent=2, default=str))
+        print(f"wrote {out}/core_trend_report.json")
+        return
     universe = load_universe()
     trend = args.strategy == "trend"
-    end = args.end or date.today() - timedelta(days=1)
     start = args.start or end - timedelta(days=(10 if trend else 6) * 365)
     kind = "ETF" if trend else "EQUITY"
     symbols = sorted(s for s, sec in universe.symbols.items() if sec.type == kind)
