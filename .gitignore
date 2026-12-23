@@ -30,3 +30,6 @@ build/
 
 # Real holdings and theses (see config/theses.example.yaml)
 config/theses.local.yaml
+
+# Word exports of the research reports (local copies, not for the public repo)
+trading-reports/
