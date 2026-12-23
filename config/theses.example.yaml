@@ -1,11 +1,7 @@
-# Example theses for the read-only advisor. Copy this file to config/theses.local.yaml (gitignored) and write your own;
-# the advisor reads only the local file and runs with no theses if it is missing.
+# Example investment theses. Copy this file to config/theses.local.yaml (gitignored) and write your own. These are notes for
+# you: no code reads them since the advisor's model calls were removed on 2026-12-23.
 #
-# One line per holding: why you own it, then a "Sell if" that is a number or a dated, checkable event, so the advisor
-# can check it against news, SEC filings and fundamentals and answer yes or no.
-#
-# Strategy notes (sizing, caps, core target) can go in this header; the advisor's caps themselves are constants in
-# src/trading_agent/advisor.py.
+# One line per holding: why you own it, then a "Sell if" that is a number or a dated, checkable event.
 
 AAA: "Index core: broad, cheap market exposure. Sell if: never for a thesis reason; rebalance only."
 BBB: "Owns a growing recurring-revenue business. Sell if: revenue growth falls below 10% for two reported quarters."

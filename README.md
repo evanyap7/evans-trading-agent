@@ -6,7 +6,7 @@ I built a trading system for a small **Webull Singapore** account to find an edg
 
 The project started as one question: is there an edge here, and how would I know? So I built three things: a rule-based momentum agent, a deterministic risk and execution layer, and a walk-forward research harness that tests every idea against luck-adjusted statistics before it gets near money. Four independent studies on liquid US equities and ETFs all say the same thing, and I would rather report that plainly than tune until a chart looks good.
 
-**Status:** first real orders placed 2026-09-23, one share at a time. Live trading paused with the kill switch on 2026-10-01. The Claude proposer is gone from trade proposals, which now come from the momentum rule; the read-only [advisor](#portfolio-advisor-read-only) below still makes model calls (`advisor.py`), but it cannot place an order. `live_trading.enabled` stays `true` in `config/risk_limits.yaml` on purpose: what stops new orders is the kill-switch file `state/KILL`, which blocks every new order whatever that flag says, and lifting it is a deliberate manual step.
+**Status:** first real orders placed 2026-09-23, one share at a time. Live trading paused with the kill switch on 2026-10-01. The Claude proposer is gone from trade proposals, which now come from the momentum rule; the read-only [advisor](#portfolio-advisor-read-only) below makes no model calls either, and it cannot place an order. `live_trading.enabled` stays `true` in `config/risk_limits.yaml` on purpose: what stops new orders is the kill-switch file `state/KILL`, which blocks every new order whatever that flag says, and lifting it is a deliberate manual step.
 
 ![2024 return: momentum baseline +24.7%, LLM agent +20.3%, SPY +25.6%](docs/img/2024-returns.svg)
 
@@ -65,29 +65,23 @@ About 7,500 lines of Python and **279 tests**, run offline in CI on every push.
 
 Since the studies found no edge, live trading stays paused and the same machinery now serves a **read-only advisor** for
 my real account. It never places, cancels or previews an order (a test asserts the source contains none of those calls).
-It sends a daily digest to its own Telegram bot.
+It sends a daily digest to its own Telegram bot, computed entirely in code: no model is involved.
 
-- **Rules first.** Flags for position size, an AI-cluster cap and a quantum-basket cap, and a re-underwrite prompt at -35%
-  against cost. My written theses carry numeric "sell if" triggers that the advisor checks against SEC XBRL fundamentals,
-  8-K earnings-release text and the last EPS surprise.
+- **Rules first.** Flags for position size, an AI-cluster cap and a quantum-basket cap, upcoming earnings, and a re-underwrite
+  prompt at -35% against cost.
+- **What changed.** Each position with its gain or loss, 8-K/10-Q/10-K filings from the last week and the next earnings date.
+  A failed SEC fetch is named, so a gap does not look like a quiet day.
 - **Risk view.** Ledoit-Wolf shrunk covariance, each holding's share of portfolio variance, PCA (one factor drives about
   75% of the risk, roughly 1.7 independent bets), a volatility target relative to the index, and a 2022-selloff replay.
   This is risk control, not alpha. Momentum and volatility are shown as information, never as triggers.
-- **Buy/sell advice** is a separate model call, clamped in code to what the account can do. It is logged but unvalidated.
-- **New ideas beyond the holdings.** A mechanical screen over the S&P 500 finds sectors the account barely owns and stocks
-  that move least like the portfolio (volatility capped). A separate model call reads their SEC numbers and news and may
-  propose up to three small positions with a checkable "wrong if". The screen finds gaps, not winners, and the output is unvalidated.
-- **Pre-registered prediction log.** Two arms, `news` and `blind`, make dated up/down-versus-SPY calls into a hash-chained
-  ledger. The pass bar (n >= 300 independent calls, hit-rate lower bound above 50%, Brier under 0.25, and news beating blind in a
-  paired bootstrap) is fixed in [advisor-preregistration](docs/advisor-preregistration.md) before the first call.
-  `uv run trading-agent advise-score` reports progress and refuses a verdict before n = 300.
+- **Ended: LLM prediction log.** An earlier version asked a model for notes, advice and scored predictions. I removed it on
+  2026-12-23 without a verdict; see [advisor-preregistration](docs/advisor-preregistration.md).
+  `uv run trading-agent advise-score` still reads the historical log.
 
 ```bash
 uv run trading-agent advise --dry-run    # print the digest, send and log nothing
-uv run trading-agent advise-score        # score the prediction log
+uv run trading-agent advise-score        # score the historical prediction log
 ```
-
-The theses live in `config/theses.local.yaml`, which git ignores; copy `config/theses.example.yaml` to start one.
 
 ## Cash sweep backtest
 

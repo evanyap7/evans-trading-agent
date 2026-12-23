@@ -1,5 +1,9 @@
 # Advisor prediction log: pre-registration
 
+> **Ended 2026-12-23 without a verdict.** 27 calls were logged and 11 independent calls had settled, against a required 300.
+> Model calls had been failing since 2026-12-03, and the `blind` arm never logged a call. The model layer has been removed
+> from the advisor. The raw log remains in `state/advisor/ledger.db`. The text below is unchanged.
+
 Written 2026-10-31, before any call was logged. Self-attested; the git commit timestamp is the only external stamp.
 Author: Evan Yap.
 
