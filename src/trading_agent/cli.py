@@ -144,7 +144,7 @@ def main(argv: list[str] | None = None) -> None:
                            help="Enable continuous intraday scans every SCAN_INTERVAL_MINUTES")
     sub.add_parser("accounts")
     ad = sub.add_parser("advise", help="read-only daily digest of the real holdings, sent to the advisor Telegram bot")
-    ad.add_argument("--dry-run", action="store_true", help="print only: no Telegram, no prediction log")
+    ad.add_argument("--dry-run", action="store_true", help="print only: no Telegram, no ledger entry")
     ad.add_argument("--force", action="store_true", help="run again even if today's digest was already sent")
     sub.add_parser("advise-check", help="Telegram a warning if today's advisor digest was not sent (second launchd job)")
     sub.add_parser("advise-score", help="score the advisor prediction log against the pre-registered pass bar")
