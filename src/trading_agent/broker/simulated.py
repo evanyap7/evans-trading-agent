@@ -25,7 +25,6 @@ class SimulatedBroker:
         self.fail_next_place: str | None = None  # "reject" | "timeout_received" | "timeout_lost"
         self.place_calls = 0
 
-    # -- test helpers -------------------------------------------------------------
 
     def set_quote(self, symbol: str, bid: float, ask: float, last: float | None = None, volume: float = 1e6,
                   fetched_at: datetime | None = None) -> None:
@@ -47,7 +46,6 @@ class SimulatedBroker:
             px = nxt
         self.bars[symbol] = bars
 
-    # -- Broker protocol ----------------------------------------------------------
 
     def get_account(self) -> AccountState:
         mv = sum(p.market_value for p in self.positions.values())
@@ -98,7 +96,6 @@ class SimulatedBroker:
                                quantity=0, status=BrokerOrderStatus.NOT_FOUND)
         return o
 
-    # -- matching -----------------------------------------------------------------
 
     def _match(self, symbol: str) -> None:
         q = self.quotes.get(symbol)

@@ -119,7 +119,6 @@ class WebullBroker:
                     continue
                 raise
 
-    # -- account --------------------------------------------------------------------
 
     def list_accounts(self) -> list[dict]:
         return _unwrap_list(_json(self._call_with_retry(lambda: self._trade.account_v2.get_account_list())), "data", "accounts")
@@ -169,7 +168,6 @@ class WebullBroker:
         data = _json(self._call_with_retry(lambda: self._trade.order_v3.get_order_open(account_id=self.account_id)))
         return [self._to_order(o) for o in self._flatten_orders(_unwrap_list(data, "data", "orders"))]
 
-    # -- market data ----------------------------------------------------------------
 
     def _yfinance_quotes(self, symbols: list[str]) -> dict[str, Quote]:
         """Fallback when the Webull quote subscription is missing.
@@ -256,7 +254,6 @@ class WebullBroker:
                 return out
         except Exception:
             pass
-        # Try Databento before yfinance if configured
         try:
             from ..databento_data import DatabentoClient
             db_client = DatabentoClient()
@@ -270,7 +267,6 @@ class WebullBroker:
             pass
         return self._yfinance_bars(symbols, count)
 
-    # -- events ---------------------------------------------------------------------
 
     QUARTER_DAYS = 91
 
@@ -300,7 +296,6 @@ class WebullBroker:
                 out[sym] = max(max(published) + timedelta(days=self.QUARTER_DAYS), today)
         return out
 
-    # -- orders ---------------------------------------------------------------------
 
     @staticmethod
     def _payload(o: OrderRequest) -> dict:
@@ -402,7 +397,6 @@ class WebullBroker:
             status=STATUS_MAP.get(raw, BrokerOrderStatus.WORKING), raw_status=raw,
         )
 
-    # -- diagnostics ----------------------------------------------------------------
 
     def probe(self, symbol: str = "SPY") -> dict:
         """Raw responses for checking field mappings against a real account."""
