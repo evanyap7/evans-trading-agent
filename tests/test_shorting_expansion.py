@@ -13,12 +13,10 @@ def test_expanded_universe_contents():
     u = load_universe()
     assert len(u.symbols) >= 55
 
-    # Check ETFs
     for sym in ("SPY", "QQQ", "IWM", "SMH", "XBI", "ARKK", "KRE", "XLK", "XLF", "XLE"):
         assert sym in u.symbols
         assert u.symbols[sym].type == "ETF"
 
-    # Check Key Individual Equities for momentum & shorting
     for sym in ("AAPL", "NVDA", "INTC", "SNOW", "NKE", "PYPL", "COIN", "BA", "MRNA", "LLY"):
         assert sym in u.symbols
         assert u.symbols[sym].type == "EQUITY"

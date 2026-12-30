@@ -116,7 +116,6 @@ def test_alert_helpers(mock_send):
     alert_killswitch("", engaged=False)
     assert "Kill Switch Released" in mock_send.call_args[0][0]
 
-    # Short alerts
     from trading_agent.alerts import alert_short_covered, alert_stock_shorted
 
     mock_send.reset_mock()

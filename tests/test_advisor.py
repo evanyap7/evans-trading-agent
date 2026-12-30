@@ -95,7 +95,6 @@ def test_dry_run_writes_nothing(monkeypatch):
     assert ledger.events() == []
 
 
-# -- reliability: delivery, data gaps, resend, failure alert ---------------------------------------------------
 
 
 class FakeResp:

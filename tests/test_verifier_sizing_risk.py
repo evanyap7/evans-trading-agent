@@ -127,7 +127,6 @@ def test_wide_spread_blocks(setup, limits, universe):
 
 
 def test_stock_without_earnings_date_blocked_and_earnings_in_window_blocked(setup, limits, universe):
-    # Test strict earnings requirement when enabled
     strict_limits = limits.model_copy(update={"events": limits.events.model_copy(update={"require_earnings_data_for_stocks": True})})
     b, p, s = _sized(setup, strict_limits)
     s = s.model_copy(update={"symbol": "AAPL"})
@@ -172,7 +171,6 @@ def test_sizing_refuses_without_kelly_edge(setup, limits):
     assert isinstance(s, str) and "Kelly" in s
 
 
-# -- Short-position verifier, sizing, and risk tests ----------------------------
 
 def test_good_short_proposal_verifies(setup, limits, universe):
     b, ctx, cyc, feats = setup
@@ -195,7 +193,6 @@ def test_short_sizing_direction_aware(setup, limits):
 
 def test_short_blocked_when_permit_shorting_is_false(setup, limits, universe):
     b, ctx, _, feats = setup
-    # Default limits has permit_shorting: false
     off_limits = limits.model_copy(update={"live_trading": limits.live_trading.model_copy(update={"permit_shorting": False})})
     p = good_short_proposal(ctx)
     s = size_order("d_short", p, b.get_account(), feats["XLK"]["avg_volume_20d"], off_limits)
@@ -225,7 +222,6 @@ def test_risk_short_exposure_cap(setup, limits, universe):
     open_risks = [OpenRisk("SPY", -existing_short_notional / 400, 400, 410)]
     ctx_risk = _ctx(b, open_risks=open_risks)
 
-    # Sized order notional pushes short exposure over the cap
     d = evaluate(s, "ETF", 10, ctx_risk, on_limits, universe, Events())
     assert not d.approved
     assert "short_exposure_ok" in d.failed_checks
@@ -237,14 +233,12 @@ def test_risk_gross_exposure_cap(setup, limits, universe):
     p = good_short_proposal(ctx)
     s = size_order("d_short", p, b.get_account(), feats["XLK"]["avg_volume_20d"], on_limits)
 
-    # Put 95% long exposure and 25% short exposure -> 120% gross: max_gross_exposure_pct is 130%
+    # Put 95% long exposure and 25% short exposure -> 120% gross
     acct = b.get_account()
     open_risks = [
         OpenRisk("SPY", (acct.equity * 0.95) / 400, 400, 390),
         OpenRisk("QQQ", -(acct.equity * 0.25) / 300, 300, 310),
     ]
-    # Adding order.notional pushes it over 130% if order.notional is > 10% equity
-    # Let's set max_gross_exposure_pct lower, e.g. 120%
     tight_limits = on_limits.model_copy(update={
         "account": on_limits.account.model_copy(update={"max_gross_exposure_pct": 120})
     })

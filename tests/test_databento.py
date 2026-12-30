@@ -152,7 +152,6 @@ class TestDatabentoHistoricalBars:
         assert spy_bar_0.low == 578.0
         assert spy_bar_0.close == 583.5
         assert spy_bar_0.volume == 45000000.0
-        # Check normalized time to 16:00 ET
         assert spy_bar_0.ts.tzinfo == ET
         assert spy_bar_0.ts.hour == 16
         assert spy_bar_0.ts.minute == 0
@@ -180,7 +179,6 @@ class TestDatabentoHistoricalBars:
         assert len(bars["QQQ"]) == 1
         assert mock_instance.timeseries.get_range.call_count == 1
 
-        # Check cache files were written
         spy_cache = cache_dir / "db_bars_SPY_2025-01-01_2025-01-05.json"
         assert spy_cache.exists()
 

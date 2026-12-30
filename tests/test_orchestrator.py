@@ -241,7 +241,6 @@ def test_continuous_intraday_trading_tick(tmp_path):
     assert "monitor" in kinds(reps)
 
 
-# -- Short trading end-to-end tests ---------------------------------------------
 
 def one_short_idea(ctx):
     return AgentOutput(market_view="risk-off", proposals=[good_short_proposal(ctx)])

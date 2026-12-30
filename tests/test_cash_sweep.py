@@ -167,7 +167,6 @@ def test_shadow_mode_records_sweep_orders_without_sending(tmp_path):
     assert orch._sweep.qty == 0
 
 
-# -- backtest ----------------------------------------------------------------------------
 
 
 def _bars():

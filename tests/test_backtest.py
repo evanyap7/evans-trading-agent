@@ -47,7 +47,6 @@ def first_day_only(ctx):
     return AgentOutput(market_view="x", proposals=[good_proposal(ctx)] if ctx.as_of == first else [])
 
 
-# -- exit mechanics --------------------------------------------------------------------
 
 
 def pos(**kw):
@@ -77,7 +76,6 @@ def test_time_stop_and_entry_day():
     assert px == pytest.approx(96 * 0.999)
 
 
-# -- replay ------------------------------------------------------------------------------
 
 
 def trend_universe(extra: list[float] | None = None):
