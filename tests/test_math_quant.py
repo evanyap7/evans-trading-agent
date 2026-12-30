@@ -29,28 +29,24 @@ def test_central_tendency():
     # sorted: [6, 7, 12, 13, 19, 21] -> median is (12+13)/2 = 12.5
     assert median(vals) == pytest.approx(12.5)
 
-    # Bucketed mode
     repeated = [100.0, 100.2, 100.1, 100.3, 105.0, 110.0, 100.05]
     m = mode_bucketed(repeated, n_bins=5)
     assert 99.0 <= m <= 102.0
 
 
 def test_moving_average_crossover():
-    # Construct 60 ascending values
     closes = [100.0 + i * 0.5 for i in range(60)]
     cross = moving_average_crossover(closes, fast_period=20, slow_period=50)
     assert cross.is_bullish
     assert cross.fast_sma > cross.slow_sma
     assert cross.crossover_ratio > 0
 
-    # Short series
     short_cross = moving_average_crossover([100.0, 101.0], fast_period=20, slow_period=50)
     assert math.isnan(short_cross.fast_sma)
     assert not short_cross.is_bullish
 
 
 def test_dispersion_metrics():
-    # Sample data: 8 points
     vals = [3.0, 6.0, 6.0, 7.0, 8.0, 11.0, 15.0, 16.0]
     # Mean is 72/8 = 9.0
     dm = dispersion_metrics(vals)
@@ -100,7 +96,6 @@ def test_linear_algebra_and_portfolio_matrix():
     assert var == pytest.approx(0.0336, abs=1e-5)
     assert vol == pytest.approx(math.sqrt(0.0336), abs=1e-5)
 
-    # Matrix properties
     props = matrix_properties(cov)
     assert props.rank == 2
     assert props.is_invertible

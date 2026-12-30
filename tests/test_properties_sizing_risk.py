@@ -26,7 +26,6 @@ assert UNIVERSE.get(SYMBOL) is not None
 pct = st.floats(min_value=0.0, max_value=1.0, allow_nan=False)
 
 
-# ---------------------------------------------------------------- generated configuration
 
 @st.composite
 def risk_limits(draw):
@@ -93,7 +92,6 @@ def ctx_for(account, **kw):
     return RiskContext(**base)
 
 
-# ---------------------------------------------------------------- Kelly
 
 @given(st.floats(0, 1), st.floats(0.01, 1e4), st.floats(0.01, 1e4))
 def test_kelly_is_positive_exactly_when_confidence_beats_break_even(p, up, down):
@@ -116,7 +114,6 @@ def test_kelly_without_upside_or_downside_is_zero(p, bad, other):
     assert kelly_risk_fraction(p, other, bad) == 0.0
 
 
-# ---------------------------------------------------------------- sizing
 
 @given(proposals(), accounts(), adv, risk_limits())
 def test_sized_order_respects_every_documented_limit(p, account, avg_volume, limits):
@@ -175,7 +172,6 @@ def test_nothing_is_sized_for_an_account_without_equity(p, equity, avg_volume, l
     assert isinstance(size_order("d1", p, broke, avg_volume, limits), str)
 
 
-# ---------------------------------------------------------------- trailing stop
 
 price = st.floats(0.01, 1e5)
 
@@ -220,7 +216,6 @@ def test_a_disabled_trail_never_moves_a_stop(entry, initial, current, last, ex):
     assert trailed_stop_short(entry, initial, current, last, off) is None
 
 
-# ---------------------------------------------------------------- risk engine
 
 @st.composite
 def sized_orders(draw, short=None):
@@ -278,7 +273,6 @@ def test_shorting_is_blocked_unless_the_limits_permit_it(order, account):
     assert not d.approved and "long_only" in d.failed_checks
 
 
-# ---------------------------------------------------------------- cash sweep
 
 @st.composite
 def sweep_cases(draw):

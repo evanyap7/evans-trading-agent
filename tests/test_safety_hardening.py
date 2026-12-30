@@ -29,7 +29,6 @@ def _open_position(tmp_path, limits=None):
     return broker, orch
 
 
-# -- configuration ---------------------------------------------------------------------
 
 
 def test_absurd_limits_refuse_to_load():
@@ -55,7 +54,6 @@ def test_relative_state_dir_is_anchored_to_project(monkeypatch, tmp_path):
     assert load_settings().state_dir == (PROJECT_ROOT / "state").resolve()
 
 
-# -- market data -----------------------------------------------------------------------
 
 
 def test_quote_age_uses_exchange_time_not_fetch_time():
@@ -179,7 +177,6 @@ def test_broker_earnings_feed_risk_engine_and_yaml_overrides(tmp_path):
     assert any("no earnings date for" in n and "NVDA" in n for n in rep.notes), rep.notes
 
 
-# -- verifier --------------------------------------------------------------------------
 
 
 def test_illiquid_or_penny_stock_entry_rejected(tmp_path, limits):
@@ -189,7 +186,6 @@ def test_illiquid_or_penny_stock_entry_rejected(tmp_path, limits):
     assert any("dollar volume" in n for n in rep.notes), rep.notes
 
 
-# -- exits and protective stops --------------------------------------------------------
 
 
 def test_rejected_exit_re_arms_the_protective_stop(tmp_path, limits):
@@ -237,7 +233,6 @@ def test_exit_with_no_price_is_never_sent_at_zero(tmp_path, ledger, limits):
     assert ledger.live_orders() == []
 
 
-# -- agent exits -----------------------------------------------------------------------
 
 
 def test_news_alone_cannot_trigger_a_sale(tmp_path, limits):
@@ -279,7 +274,6 @@ def test_scheduled_agent_identity_is_recordable():
     Proposal(decision_id="d", cycle_id="c", created_at=IN_SESSION, source=agent.name, model=agent.model, trade=trade)
 
 
-# -- scheduler robustness --------------------------------------------------------------
 
 
 def test_execute_crash_does_not_skip_monitor(tmp_path):
