@@ -72,7 +72,6 @@ class Orchestrator:
     def sends_real_orders_to_prod(self) -> bool:
         return self.settings.trading_mode == TradingMode.BROKER and self.settings.is_production
 
-    # -- shared helpers ---------------------------------------------------------------
 
     def _account(self) -> AccountState:
         """The broker's account as it is (sweep shares included). Also refreshes the sweep's state."""
@@ -186,7 +185,6 @@ class Orchestrator:
             open_risks=self._open_risks(account),
         )
 
-    # -- research ---------------------------------------------------------------------
 
     def research(self) -> CycleReport:
         rep = CycleReport("research")
@@ -204,7 +202,6 @@ class Orchestrator:
         evidence, features = build_evidence(bars, quotes, self.universe.regime_benchmark)
         self._refresh_earnings(symbols, rep)
 
-        # Ingest real-time news & macro evidence from Bloomberg, WSJ, The Economist, Reuters, NYSE
         if self.enable_news:
             try:
                 from .news import fetch_all_market_news
@@ -320,7 +317,6 @@ class Orchestrator:
         except Exception:
             pass
 
-    # -- execute ------------------------------------------------------------------------
 
     def execute(self) -> CycleReport:
         rep = CycleReport("execute")
@@ -390,7 +386,6 @@ class Orchestrator:
                 self.ledger.set_pending_status(prop.decision_id, "DROPPED")
                 rep.add(f"{t.symbol}: dropped at execution: cash sweep could not free the cash in time")
                 continue
-            # Direction-aware order submission
             entry_side = "SELL" if t.is_short else "BUY"
             req = OrderRequest(client_order_id=client_order_id(prop.decision_id, "ENTRY"), symbol=t.symbol,
                                side=entry_side, order_type="LIMIT", quantity=sized.quantity, time_in_force="DAY",
@@ -408,7 +403,6 @@ class Orchestrator:
         self._invest_sweep(today, rep)
         return rep
 
-    # -- cash sweep -----------------------------------------------------------------------
 
     SWEEP_FILL_POLLS = 5  # seconds to wait for a sweep sale to fill before giving up on the entry it funds
 
@@ -534,7 +528,6 @@ class Orchestrator:
                 self.exec.cancel(o["client_order_id"])
                 rep.add(f"cancelled working entry {o['symbol']}")
 
-    # -- scheduler entry point ------------------------------------------------------------
 
     def morning_briefing(self) -> CycleReport:
         rep = CycleReport("morning_briefing")
@@ -618,7 +611,6 @@ class Orchestrator:
         self.ledger.append("cycle_run", {"kind": kind, "trading_date": slot_str}, decision_id=key)
         return True
 
-    # -- monitor ------------------------------------------------------------------------
 
     def monitor(self) -> CycleReport:
         rep = CycleReport("monitor")

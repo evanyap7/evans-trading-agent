@@ -137,7 +137,6 @@ def alert_stock_sold(
     is_profit = pnl is not None and pnl >= 0
     emoji = "🎯" if is_profit else "🛡️"
 
-    # Human-readable exit reason
     r_lower = reason.lower()
     if "profit" in r_lower or "target" in r_lower:
         friendly_reason = "Take-Profit Target Hit 🎯"
@@ -244,7 +243,6 @@ def alert_short_covered(
     is_profit = pnl is not None and pnl >= 0
     emoji = "🎯" if is_profit else "🛡️"
 
-    # Human-readable exit reason
     r_lower = reason.lower()
     if "profit" in r_lower or "target" in r_lower:
         friendly_reason = "Take-Profit Target Hit 🎯"
@@ -312,7 +310,6 @@ def build_daily_briefing_text(account: Any, ledger: Any = None, date_str: str = 
         f"• *Buying Power*: `${account.buying_power:,.2f} USD`",
     ]
 
-    # Calculate Total Unrealized P&L across all positions
     total_cost = 0.0
     total_mkt = 0.0
     for p in account.positions:
@@ -321,7 +318,6 @@ def build_daily_briefing_text(account: Any, ledger: Any = None, date_str: str = 
             total_mkt += p.last_price * p.quantity
 
     lines.append("\n📈 *P&L Summary*:")
-    # 1-day equity movement vs start of day if ledger is available
     if ledger is not None:
         try:
             sod_equity = ledger.start_of_day_equity(datetime.now().date())
@@ -376,7 +372,6 @@ def build_daily_briefing_text(account: Any, ledger: Any = None, date_str: str = 
     activity_found = False
     if ledger is not None:
         try:
-            # Query filled orders directly
             fills = list(ledger.iter_rows(
                 "SELECT * FROM orders WHERE state='FILLED' ORDER BY updated_at DESC LIMIT 4"
             ))
