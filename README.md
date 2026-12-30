@@ -4,7 +4,7 @@
 
 I built a trading system for a small **Webull Singapore** account to find an edge. **It found none.**
 
-The project started as one question: is there an edge here, and how would I know? So I built three things: a rule-based momentum agent, a deterministic risk and execution layer, and a walk-forward research harness that tests every idea against luck-adjusted statistics before it gets near money. Four independent studies on liquid US equities and ETFs all say the same thing, and I would rather report that plainly than tune until a chart looks good.
+The project started as one question: is there an edge here, and how would I know? So I built three things: a rule-based momentum agent, a deterministic risk and execution layer, and a walk-forward research harness that tests every idea against luck-adjusted statistics before it gets near money. Five independent studies on liquid US equities and ETFs all say the same thing, and I would rather report that plainly than tune until a chart looks good.
 
 **Status:** first real orders placed 2026-09-23, one share at a time. Live trading paused with the kill switch on 2026-10-01. The Claude proposer is gone from trade proposals, which now come from the momentum rule; the read-only [advisor](#portfolio-advisor-read-only) below makes no model calls either, and it cannot place an order. The shadow and paper schedules were switched off on 2026-12-23 after the fifth study found no edge, and `live_trading.enabled` is now `false` in `config/risk_limits.yaml`. Two locks therefore stand between the code and a real order: that flag, and the kill-switch file `state/KILL`, which blocks every new order whatever the flag says. Lifting either is a deliberate manual step.
 
@@ -100,9 +100,9 @@ The sweep is mostly market beta. Backtests here are optimistic: today's universe
 ## Run it
 
 ```bash
-uv sync --extra webull
+uv sync
 cp .env.example .env                           # fill in yourself; never paste keys into a chat
-uv run pytest                                  # 279 passing, no credentials needed
+uv run pytest                                  # 299 passing, no credentials needed
 uv run trading-agent research --broker sim     # offline dry run on synthetic data
 uv run trading-agent quant-research            # the walk-forward study
 uv run trading-agent quant-research --strategy core-trend   # static core vs trend filter, with Monte Carlo
