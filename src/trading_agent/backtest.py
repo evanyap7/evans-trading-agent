@@ -44,9 +44,6 @@ FEATURE_WINDOW = 300  # bars handed to feature code each day; covers the 252-day
 RESEARCH_TIME = time(16, 20)
 
 
-# ---------------------------------------------------------------------------
-# State
-# ---------------------------------------------------------------------------
 
 
 @dataclass
@@ -177,9 +174,6 @@ class BacktestResult:
                         for d, v in self.equity)
 
 
-# ---------------------------------------------------------------------------
-# Engine
-# ---------------------------------------------------------------------------
 
 
 class Backtester:
@@ -224,7 +218,6 @@ class Backtester:
                                      starting_equity=starting_cash, trades=[], equity=[], benchmark=[],
                                      sweep_symbol=self.sweep.symbol if self.sweep else None)
 
-    # -- data access -----------------------------------------------------------------
 
     def _bar(self, sym: str, d: date) -> Bar | None:
         ds = self.dates[sym]
@@ -245,7 +238,6 @@ class Backtester:
         i = bisect.bisect_left(ds, d)
         return ds[i] if i < len(ds) else None
 
-    # -- main loop --------------------------------------------------------------------
 
     def run(self) -> BacktestResult:
         ex = self.limits.execution
@@ -307,7 +299,6 @@ class Backtester:
         return self.cash + self._sweep_value(d) + sum(p.qty * self._last_close(p.symbol, d)
                                                       for p in self.positions.values())
 
-    # -- cash sweep -------------------------------------------------------------------
 
     def _sweep_value(self, d: date) -> float:
         return self.sweep_qty * self._last_close(self.sweep.symbol, d) if self.sweep else 0.0
@@ -345,7 +336,6 @@ class Backtester:
         if n >= 1 and n * px >= self.sweep.min_trade_usd:
             self._sweep_trade(n, px)
 
-    # -- open of day ------------------------------------------------------------------
 
     def _open(self, idx: int, d: date) -> None:
         ex = self.limits.execution
@@ -394,7 +384,6 @@ class Backtester:
             r_multiple=round((px - p.entry) / risk, 3) if risk > 0 else 0.0, bars_held=idx - p.entry_idx,
             confidence=p.confidence))
 
-    # -- close of day: research ------------------------------------------------------------
 
     def _research(self, idx: int, d: date, equity: float) -> None:
         now = datetime.combine(d, RESEARCH_TIME, ET)
@@ -510,9 +499,7 @@ def manage_bar(p: OpenPosition, bar: Bar, idx: int, slippage_bps: float) -> tupl
     return None
 
 
-# ---------------------------------------------------------------------------
-# Agent output cache (re-runs should be free)
-# ---------------------------------------------------------------------------
+# re-runs should be free
 
 
 class AgentOutputCache:
@@ -535,9 +522,6 @@ class AgentOutputCache:
         return out
 
 
-# ---------------------------------------------------------------------------
-# Historical data (yfinance, cached on disk)
-# ---------------------------------------------------------------------------
 
 
 def load_bars(symbols: list[str], start: date, end: date, cache_dir: Path) -> dict[str, list[Bar]]:
@@ -552,7 +536,6 @@ def load_bars(symbols: list[str], start: date, end: date, cache_dir: Path) -> di
         else:
             missing.append(sym)
     if missing:
-        # Check if Databento is available and enabled
         if os.environ.get("DATA_SOURCE", "").lower() == "databento":
             try:
                 from .databento_data import DatabentoClient
@@ -607,9 +590,6 @@ def load_earnings_history(symbols: list[str], cache_dir: Path) -> dict[str, list
     return {s: [date.fromisoformat(x) for x in cached.get(s, [])] for s in symbols}
 
 
-# ---------------------------------------------------------------------------
-# Metrics
-# ---------------------------------------------------------------------------
 
 
 def _normalize(msg: str) -> str:

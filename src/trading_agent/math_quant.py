@@ -31,9 +31,6 @@ from typing import Sequence
 
 import numpy as np
 
-# ============================================================================
-# 1. Descriptive Statistics: Central Tendency
-# ============================================================================
 
 def mean(values: Sequence[float]) -> float:
     """Arithmetic mean: sum(x_i) / n."""
@@ -62,7 +59,6 @@ def mode_bucketed(values: Sequence[float], n_bins: int = 10) -> float:
         return math.nan
     counts, bin_edges = np.histogram(clean, bins=n_bins)
     max_idx = int(np.argmax(counts))
-    # Return center of the most frequent bin
     return float((bin_edges[max_idx] + bin_edges[max_idx + 1]) / 2.0)
 
 
@@ -110,9 +106,6 @@ def moving_average_crossover(
     )
 
 
-# ============================================================================
-# 1b. Descriptive Statistics: Dispersion & Volatility
-# ============================================================================
 
 @dataclass(frozen=True)
 class DispersionMetrics:
@@ -173,9 +166,6 @@ def dispersion_metrics(values: Sequence[float]) -> DispersionMetrics:
     )
 
 
-# ============================================================================
-# 2. Probability Theory & Stochastic Processes
-# ============================================================================
 
 def bayes_posterior_probability(
     prior_prob: float,
@@ -248,11 +238,9 @@ def monte_carlo_trade_simulation(
         -1.0 * (risk_per_trade_pct / 100.0),
     )
     
-    # Cumulative compound wealth paths starting at 1.0
     wealth_paths = np.cumprod(1.0 + trade_pct_returns, axis=1)
     final_wealths = wealth_paths[:, -1]
     
-    # Compute running maximum and max drawdown for each simulation path
     running_max = np.maximum.accumulate(wealth_paths, axis=1)
     drawdowns = (running_max - wealth_paths) / running_max
     max_drawdowns = np.max(drawdowns, axis=1)
@@ -280,9 +268,6 @@ def monte_carlo_trade_simulation(
     )
 
 
-# ============================================================================
-# 3. Linear Algebra & Portfolio Matrix Operations
-# ============================================================================
 
 def portfolio_variance(weights: Sequence[float] | np.ndarray, cov_matrix: np.ndarray) -> float:
     """Portfolio variance: w^T * Sigma * w."""
@@ -333,9 +318,6 @@ def matrix_properties(matrix: np.ndarray) -> MatrixProperties:
     )
 
 
-# ============================================================================
-# 4. Linear Regression & Predictive Modeling
-# ============================================================================
 
 @dataclass(frozen=True)
 class LinearRegressionResult:
@@ -390,9 +372,6 @@ def linear_regression(series: Sequence[float]) -> LinearRegressionResult:
     )
 
 
-# ============================================================================
-# 5. Continuous Mathematics & Calculus (Derivatives & Numerical Integration)
-# ============================================================================
 
 @dataclass(frozen=True)
 class MomentumCalculus:
@@ -415,7 +394,6 @@ def momentum_calculus(series: Sequence[float], window: int = 20) -> MomentumCalc
             velocity=nan, acceleration=nan, is_accelerating=False, curvature=nan
         )
 
-    # Compute velocity across two adjacent segments
     half = max(2, window // 2)
     p_now = series[-1]
     p_mid = series[-half - 1]
@@ -425,7 +403,6 @@ def momentum_calculus(series: Sequence[float], window: int = 20) -> MomentumCalc
     v1 = (p_mid - p_start) / (p_start * half) * 100.0 if p_start > 0 else 0.0
     v2 = (p_now - p_mid) / (p_mid * half) * 100.0 if p_mid > 0 else 0.0
 
-    # Overall velocity (1st derivative)
     overall_velocity = (p_now - p_start) / (p_start * window) * 100.0 if p_start > 0 else 0.0
 
     # Acceleration (2nd derivative): difference in velocity per unit time
