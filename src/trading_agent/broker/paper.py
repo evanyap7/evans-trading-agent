@@ -48,7 +48,7 @@ class PaperBroker(SimulatedBroker):
             "day_orders": self.day_orders,
         }, indent=1))
 
-    # -- market data comes from the real source; every fresh quote can trigger fills ----------
+    # market data comes from the real source; every fresh quote can trigger fills
 
     def get_quotes(self, symbols: list[str]) -> dict[str, Quote]:
         quotes = self.data.get_quotes(symbols)
@@ -66,7 +66,7 @@ class PaperBroker(SimulatedBroker):
     def get_earnings_dates(self, symbols: list[str], today: date) -> dict[str, date]:
         return self.data.get_earnings_dates(symbols, today)
 
-    # -- order calls persist ------------------------------------------------------------
+    # order calls persist
 
     def place(self, order: OrderRequest) -> str | None:
         if order.symbol not in self.quotes:
