@@ -44,8 +44,6 @@ FEATURE_WINDOW = 300  # bars handed to feature code each day; covers the 252-day
 RESEARCH_TIME = time(16, 20)
 
 
-
-
 @dataclass
 class OpenPosition:
     decision_id: str
@@ -174,8 +172,6 @@ class BacktestResult:
                         for d, v in self.equity)
 
 
-
-
 class Backtester:
     def __init__(self, *, bars: dict[str, list[Bar]], agent: ResearchAgent, limits: RiskLimits, universe: Universe,
                  start: date, end: date, starting_cash: float,
@@ -218,7 +214,6 @@ class Backtester:
                                      starting_equity=starting_cash, trades=[], equity=[], benchmark=[],
                                      sweep_symbol=self.sweep.symbol if self.sweep else None)
 
-
     def _bar(self, sym: str, d: date) -> Bar | None:
         ds = self.dates[sym]
         i = bisect.bisect_left(ds, d)
@@ -237,7 +232,6 @@ class Backtester:
         ds = self.earnings.get(sym, [])
         i = bisect.bisect_left(ds, d)
         return ds[i] if i < len(ds) else None
-
 
     def run(self) -> BacktestResult:
         ex = self.limits.execution
@@ -299,7 +293,6 @@ class Backtester:
         return self.cash + self._sweep_value(d) + sum(p.qty * self._last_close(p.symbol, d)
                                                       for p in self.positions.values())
 
-
     def _sweep_value(self, d: date) -> float:
         return self.sweep_qty * self._last_close(self.sweep.symbol, d) if self.sweep else 0.0
 
@@ -335,7 +328,6 @@ class Backtester:
         n = math.floor(spare / px) if spare > 0 else 0
         if n >= 1 and n * px >= self.sweep.min_trade_usd:
             self._sweep_trade(n, px)
-
 
     def _open(self, idx: int, d: date) -> None:
         ex = self.limits.execution
@@ -383,7 +375,6 @@ class Backtester:
             exit=round(px, 4), initial_stop=p.initial_stop, reason=reason, pnl=round(pnl, 2),
             r_multiple=round((px - p.entry) / risk, 3) if risk > 0 else 0.0, bars_held=idx - p.entry_idx,
             confidence=p.confidence))
-
 
     def _research(self, idx: int, d: date, equity: float) -> None:
         now = datetime.combine(d, RESEARCH_TIME, ET)
@@ -522,8 +513,6 @@ class AgentOutputCache:
         return out
 
 
-
-
 def load_bars(symbols: list[str], start: date, end: date, cache_dir: Path) -> dict[str, list[Bar]]:
     """Split- and dividend-adjusted daily bars from ~420 calendar days before `start` through `end`."""
     first = start - timedelta(days=420)
@@ -588,8 +577,6 @@ def load_earnings_history(symbols: list[str], cache_dir: Path) -> dict[str, list
         cache_dir.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(cached, indent=1))
     return {s: [date.fromisoformat(x) for x in cached.get(s, [])] for s in symbols}
-
-
 
 
 def _normalize(msg: str) -> str:

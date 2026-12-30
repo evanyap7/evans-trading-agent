@@ -42,7 +42,6 @@ def test_trail_wider_than_start_is_rejected():
         ExecutionLimits(**fields)
 
 
-
 def test_short_no_move_before_breakeven():
     # Short: entry=100, initial_stop=104 (R=4). Gain at 96.1 is 3.9 (0.975R)
     assert trailed_stop_short(100, 104, 104, 96.1, EX) is None

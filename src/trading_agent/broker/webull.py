@@ -119,7 +119,6 @@ class WebullBroker:
                     continue
                 raise
 
-
     def list_accounts(self) -> list[dict]:
         return _unwrap_list(_json(self._call_with_retry(lambda: self._trade.account_v2.get_account_list())), "data", "accounts")
 
@@ -167,7 +166,6 @@ class WebullBroker:
     def _open_orders(self) -> list[BrokerOrder]:
         data = _json(self._call_with_retry(lambda: self._trade.order_v3.get_order_open(account_id=self.account_id)))
         return [self._to_order(o) for o in self._flatten_orders(_unwrap_list(data, "data", "orders"))]
-
 
     def _yfinance_quotes(self, symbols: list[str]) -> dict[str, Quote]:
         """Fallback when the Webull quote subscription is missing.
@@ -267,7 +265,6 @@ class WebullBroker:
             pass
         return self._yfinance_bars(symbols, count)
 
-
     QUARTER_DAYS = 91
 
     def get_earnings_dates(self, symbols: list[str], today: date) -> dict[str, date]:
@@ -295,7 +292,6 @@ class WebullBroker:
             elif published:
                 out[sym] = max(max(published) + timedelta(days=self.QUARTER_DAYS), today)
         return out
-
 
     @staticmethod
     def _payload(o: OrderRequest) -> dict:
@@ -396,7 +392,6 @@ class WebullBroker:
             limit_price=_f(o.get("limit_price"), None), stop_price=_f(o.get("stop_price"), None),
             status=STATUS_MAP.get(raw, BrokerOrderStatus.WORKING), raw_status=raw,
         )
-
 
     def probe(self, symbol: str = "SPY") -> dict:
         """Raw responses for checking field mappings against a real account."""

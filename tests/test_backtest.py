@@ -47,8 +47,6 @@ def first_day_only(ctx):
     return AgentOutput(market_view="x", proposals=[good_proposal(ctx)] if ctx.as_of == first else [])
 
 
-
-
 def pos(**kw):
     base = dict(decision_id="d", symbol="XLK", qty=10, entry=100.0, initial_stop=96.0, stop=96.0,
                 take_profit=108.0, entry_idx=0, time_stop_idx=10)
@@ -74,8 +72,6 @@ def test_time_stop_and_entry_day():
     assert manage_bar(pos(entry_idx=3), bar(95, 97, 94, 96), 3, 0) == (96.0, "stop")
     px, _ = manage_bar(pos(), bar(101, 102, 95, 97), 1, 10)  # 10 bps of slippage on the sell
     assert px == pytest.approx(96 * 0.999)
-
-
 
 
 def trend_universe(extra: list[float] | None = None):

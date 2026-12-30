@@ -72,7 +72,6 @@ class Orchestrator:
     def sends_real_orders_to_prod(self) -> bool:
         return self.settings.trading_mode == TradingMode.BROKER and self.settings.is_production
 
-
     def _account(self) -> AccountState:
         """The broker's account as it is (sweep shares included). Also refreshes the sweep's state."""
         acct = self.broker.get_account()
@@ -184,7 +183,6 @@ class Orchestrator:
             decision_already_executed=self.ledger.get_order(client_order_id(decision_id, "ENTRY")) is not None,
             open_risks=self._open_risks(account),
         )
-
 
     def research(self) -> CycleReport:
         rep = CycleReport("research")
@@ -317,7 +315,6 @@ class Orchestrator:
         except Exception:
             pass
 
-
     def execute(self) -> CycleReport:
         rep = CycleReport("execute")
         now = self.now()
@@ -402,7 +399,6 @@ class Orchestrator:
             account = self._view(self._account())  # refresh so the next order sees this one's cash and exposure
         self._invest_sweep(today, rep)
         return rep
-
 
     SWEEP_FILL_POLLS = 5  # seconds to wait for a sweep sale to fill before giving up on the entry it funds
 
@@ -528,7 +524,6 @@ class Orchestrator:
                 self.exec.cancel(o["client_order_id"])
                 rep.add(f"cancelled working entry {o['symbol']}")
 
-
     def morning_briefing(self) -> CycleReport:
         rep = CycleReport("morning_briefing")
         account = self._account()
@@ -610,7 +605,6 @@ class Orchestrator:
             return False
         self.ledger.append("cycle_run", {"kind": kind, "trading_date": slot_str}, decision_id=key)
         return True
-
 
     def monitor(self) -> CycleReport:
         rep = CycleReport("monitor")

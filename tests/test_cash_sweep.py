@@ -167,8 +167,6 @@ def test_shadow_mode_records_sweep_orders_without_sending(tmp_path):
     assert orch._sweep.qty == 0
 
 
-
-
 def _bars():
     n = HISTORY + 60
     return {"SPY": path(400, [0.1] * n), "XLK": path(70, [0.2] * n), SYM: path(60, [0.1] * n)}

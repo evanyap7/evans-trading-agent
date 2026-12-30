@@ -103,7 +103,6 @@ def test_partial_fill_then_restart_is_recovered(sim, ledger, limits, tmp_path):
     assert ledger.get_order(coid)["filled_quantity"] == 2
 
 
-
 def test_short_protective_stop_is_buy_order(sim, ledger, limits):
     eng = ExecutionEngine(sim, ledger, limits, send_orders=True)
     state = eng.place_protective_stop("d_short_1", "XLK", 10, 105.0, is_short=True)
