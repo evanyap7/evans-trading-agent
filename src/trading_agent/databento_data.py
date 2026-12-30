@@ -65,9 +65,6 @@ class DatabentoClient:
         import databento as db
         return db.Historical(key=self.api_key)
 
-    # -------------------------------------------------------------------------
-    # Reference & Metadata
-    # -------------------------------------------------------------------------
 
     def list_datasets(self) -> list[str]:
         """List all available datasets in Databento."""
@@ -123,9 +120,6 @@ class DatabentoClient:
             end_date=e_date,
         )
 
-    # -------------------------------------------------------------------------
-    # Historical Market Data (OHLCV)
-    # -------------------------------------------------------------------------
 
     def get_daily_bars(
         self,
@@ -147,7 +141,6 @@ class DatabentoClient:
         out: dict[str, list[Bar]] = {}
         missing_symbols: list[str] = []
 
-        # Check local disk cache first if cache_dir is specified
         if cache_dir:
             cache_dir.mkdir(parents=True, exist_ok=True)
             for s in symbols:
@@ -170,7 +163,6 @@ class DatabentoClient:
         s_str = start.isoformat() if hasattr(start, "isoformat") else str(start)
         e_str = end.isoformat() if hasattr(end, "isoformat") else str(end)
 
-        # Pre-flight cost check
         try:
             cost = self.estimate_cost(missing_symbols, s_str, e_str, schema="ohlcv-1d", dataset=ds)
             if cost > self.cost_limit_usd:
@@ -195,7 +187,6 @@ class DatabentoClient:
         if df.empty:
             return out
 
-        # Convert DataFrame to dict of Bar models
         # Databento dataframe usually has 'symbol' column and 'ts_event' or DatetimeIndex
         parsed = self._df_to_bars(df, missing_symbols)
         for sym, bars in parsed.items():
@@ -211,7 +202,6 @@ class DatabentoClient:
         """Convert a Databento OHLCV DataFrame into a dictionary of Bar models."""
         out: dict[str, list[Bar]] = {s: [] for s in target_symbols}
 
-        # Normalize symbol column and timestamp index/column
         if "symbol" not in df.columns and len(target_symbols) == 1:
             df["symbol"] = target_symbols[0]
 
@@ -227,7 +217,6 @@ class DatabentoClient:
                 else:
                     continue
 
-            # Ensure timestamp is localized to America/New_York (market close: 16:00 ET)
             ts = idx if isinstance(idx, datetime) else row.get("ts_event")
             if ts is None:
                 continue
@@ -250,15 +239,11 @@ class DatabentoClient:
             )
             out[sym].append(b)
 
-        # Sort bars chronologically
         for sym in out:
             out[sym] = sorted(out[sym], key=lambda b: b.ts)
 
         return out
 
-    # -------------------------------------------------------------------------
-    # Live Streaming
-    # -------------------------------------------------------------------------
 
     def start_live_stream(
         self,

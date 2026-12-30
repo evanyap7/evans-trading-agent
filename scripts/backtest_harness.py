@@ -23,7 +23,6 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-# Anchor project root
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
@@ -167,7 +166,6 @@ def cmd_run(args: argparse.Namespace) -> None:
         if k not in ("calibration", "top_rejections", "exit_reasons"):
             print(f"  {k:<32} {v}")
 
-    # Week 1 Evaluation Checkpoint
     sharpe = s.get("sharpe", 0.0) or 0.0
     max_dd = abs(s.get("max_drawdown_pct", 0.0) or 0.0)
     ret = s.get("total_return_pct", 0.0) or 0.0
@@ -196,19 +194,16 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Evan's Trading Agent Backtest Harness & Evaluation Workbench")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    # Smoke
     sm = sub.add_parser("smoke", help="run fast 6-month single-stock smoke test")
     sm.add_argument("--symbol", default="NVDA", help="single stock ticker")
     sm.add_argument("--start", default="2024-01-01", help="start date YYYY-MM-DD")
     sm.add_argument("--end", default="2024-07-01", help="end date YYYY-MM-DD")
     sm.add_argument("--cash", type=float, default=1500.0, help="starting cash USD")
 
-    # Download
     dl = sub.add_parser("download", help="download and cache 2+ years of historical bars")
     dl.add_argument("--start", default="2024-01-01", help="start date YYYY-MM-DD")
     dl.add_argument("--end", default="2026-09-30", help="end date YYYY-MM-DD")
 
-    # Run
     rn = sub.add_parser("run", help="run full 2-year backtest for an agent")
     rn.add_argument("--agent", choices=["baseline"], default="baseline")
     rn.add_argument("--start", default="2024-01-01", help="start date YYYY-MM-DD")
