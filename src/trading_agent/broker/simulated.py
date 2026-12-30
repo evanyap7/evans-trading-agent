@@ -25,7 +25,6 @@ class SimulatedBroker:
         self.fail_next_place: str | None = None  # "reject" | "timeout_received" | "timeout_lost"
         self.place_calls = 0
 
-
     def set_quote(self, symbol: str, bid: float, ask: float, last: float | None = None, volume: float = 1e6,
                   fetched_at: datetime | None = None) -> None:
         self.quotes[symbol] = Quote(symbol=symbol, bid=bid, ask=ask, last=last or (bid + ask) / 2, volume=volume,
@@ -45,7 +44,6 @@ class SimulatedBroker:
             bars.append(Bar(ts=ts, open=px, high=max(px, nxt) * 1.01, low=min(px, nxt) * 0.99, close=nxt, volume=volume))
             px = nxt
         self.bars[symbol] = bars
-
 
     def get_account(self) -> AccountState:
         mv = sum(p.market_value for p in self.positions.values())
@@ -95,7 +93,6 @@ class SimulatedBroker:
             return BrokerOrder(client_order_id=client_order_id, symbol="", side="BUY", order_type="",
                                quantity=0, status=BrokerOrderStatus.NOT_FOUND)
         return o
-
 
     def _match(self, symbol: str) -> None:
         q = self.quotes.get(symbol)

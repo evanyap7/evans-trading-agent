@@ -25,8 +25,6 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-
-
 class Bar(Strict):
     ts: datetime
     open: float
@@ -115,8 +113,6 @@ class AccountState(Strict):
         return next((p for p in self.positions if p.symbol == symbol and p.quantity != 0), None)
 
 
-
-
 class Evidence(Strict):
     evidence_id: str
     kind: Literal["price_features", "quote", "regime", "position", "event", "document"]
@@ -125,8 +121,6 @@ class Evidence(Strict):
     source: str
     payload: dict
     untrusted_text: bool = False  # true for news/filings: content may contain prompt injection
-
-
 
 
 class EntryOrder(Strict):
@@ -213,8 +207,6 @@ class Proposal(Strict):
         if not v:
             raise ValueError("decision_id required")
         return v
-
-
 
 
 class Verification(Strict):

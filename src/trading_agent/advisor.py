@@ -87,8 +87,6 @@ def next_earnings(sym: str) -> date | None:
         return None
 
 
-
-
 def risk_flags(account: AccountState, earnings: dict[str, date], today: date) -> list[str]:
     flags = []
     eq = account.equity or 1.0
@@ -131,8 +129,6 @@ def render(account: AccountState, flags: list[str], filings: dict, earnings: dic
         if p.symbol in earnings:
             lines.append(f"  earnings {earnings[p.symbol]:%d %b}")
     return "\n".join(lines)
-
-
 
 
 TG_LIMIT = 4000  # Telegram caps a message at 4096 characters
@@ -206,8 +202,6 @@ def missed(ledger: Ledger, today: date) -> bool:
 def alert_failure(stage: str, exc: BaseException) -> None:
     """Best-effort Telegram note that the job died. Type name only: exception text can carry credentials."""
     send(f"Advisor FAILED at {stage}: {type(exc).__name__}. No digest today; see state/advisor.err.")
-
-
 
 
 def run(broker: Any, ledger: Ledger, *, today: date | None = None, dry_run: bool = False, force: bool = False,

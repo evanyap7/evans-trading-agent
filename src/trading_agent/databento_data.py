@@ -65,7 +65,6 @@ class DatabentoClient:
         import databento as db
         return db.Historical(key=self.api_key)
 
-
     def list_datasets(self) -> list[str]:
         """List all available datasets in Databento."""
         client = self._get_historical_client()
@@ -119,7 +118,6 @@ class DatabentoClient:
             start_date=s_date,
             end_date=e_date,
         )
-
 
     def get_daily_bars(
         self,
@@ -243,7 +241,6 @@ class DatabentoClient:
             out[sym] = sorted(out[sym], key=lambda b: b.ts)
 
         return out
-
 
     def start_live_stream(
         self,

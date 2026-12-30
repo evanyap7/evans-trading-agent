@@ -29,8 +29,6 @@ def _open_position(tmp_path, limits=None):
     return broker, orch
 
 
-
-
 def test_absurd_limits_refuse_to_load():
     raw = load_risk_limits().model_dump(exclude={"source_sha256"})
     raw["account"]["max_total_exposure_pct"] = 150  # would be margin in a cash account
@@ -52,8 +50,6 @@ def test_relative_state_dir_is_anchored_to_project(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("STATE_DIR", "./state")
     assert load_settings().state_dir == (PROJECT_ROOT / "state").resolve()
-
-
 
 
 def test_quote_age_uses_exchange_time_not_fetch_time():
@@ -177,15 +173,11 @@ def test_broker_earnings_feed_risk_engine_and_yaml_overrides(tmp_path):
     assert any("no earnings date for" in n and "NVDA" in n for n in rep.notes), rep.notes
 
 
-
-
 def test_illiquid_or_penny_stock_entry_rejected(tmp_path, limits):
     strict = _with(limits, "execution", min_avg_dollar_volume_usd=1e15)
     broker = seeded_broker(IN_SESSION)
     rep = make_orchestrator(tmp_path, broker, ScriptedAgent(one_idea), AFTER_CLOSE, limits=strict).research()
     assert any("dollar volume" in n for n in rep.notes), rep.notes
-
-
 
 
 def test_rejected_exit_re_arms_the_protective_stop(tmp_path, limits):
@@ -233,8 +225,6 @@ def test_exit_with_no_price_is_never_sent_at_zero(tmp_path, ledger, limits):
     assert ledger.live_orders() == []
 
 
-
-
 def test_news_alone_cannot_trigger_a_sale(tmp_path, limits):
     opted_in = _with(limits, "live_trading", agent_may_close_manual_positions=True)
     broker = seeded_broker(IN_SESSION)
@@ -272,8 +262,6 @@ def test_scheduled_agent_identity_is_recordable():
         evidence=[Evidence(evidence_id="px_1", kind="price_features", symbol="XLK", as_of=IN_SESSION,
                            source="t", payload={})]))
     Proposal(decision_id="d", cycle_id="c", created_at=IN_SESSION, source=agent.name, model=agent.model, trade=trade)
-
-
 
 
 def test_execute_crash_does_not_skip_monitor(tmp_path):

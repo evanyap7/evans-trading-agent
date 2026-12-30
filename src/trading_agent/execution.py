@@ -39,7 +39,6 @@ class ExecutionEngine:
         self.limits = limits
         self.send_orders = send_orders  # False => shadow mode
 
-
     def submit(self, req: OrderRequest, decision_id: str, purpose: str) -> OrderState:
         existing = self.ledger.get_order(req.client_order_id)
         if existing is not None and existing["state"] not in (OrderState.PROPOSED.value, OrderState.RISK_APPROVED.value):
@@ -111,7 +110,6 @@ class ExecutionEngine:
             self.sync(coid)
         else:
             self.ledger.update_order(coid, OrderState.CANCELLED)
-
 
     def sync(self, coid: str) -> OrderState:
         row = self.ledger.get_order(coid)
@@ -255,7 +253,6 @@ class ExecutionEngine:
             except Exception:
                 pass
 
-
     MAX_STOP_ORDERS_PER_TRADE = 20  # re-arms plus trailing-stop replacements
 
     def stop_orders(self, decision_id: str) -> list:
@@ -353,7 +350,6 @@ class ExecutionEngine:
         return self.ledger.db.execute(
             f"SELECT 1 FROM orders WHERE decision_id=? AND purpose='EXIT' AND state NOT IN ({','.join('?' * len(terminal))}) LIMIT 1",
             (decision_id, *terminal)).fetchone() is not None
-
 
     def _exit_slot(self, decision_id: str, today: date):
         """Return (client_order_id, existing_row) for today's current exit attempt.

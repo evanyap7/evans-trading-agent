@@ -171,7 +171,6 @@ def test_sizing_refuses_without_kelly_edge(setup, limits):
     assert isinstance(s, str) and "Kelly" in s
 
 
-
 def test_good_short_proposal_verifies(setup, limits, universe):
     b, ctx, cyc, feats = setup
     p = good_short_proposal(ctx)

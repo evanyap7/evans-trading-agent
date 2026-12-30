@@ -26,7 +26,6 @@ assert UNIVERSE.get(SYMBOL) is not None
 pct = st.floats(min_value=0.0, max_value=1.0, allow_nan=False)
 
 
-
 @st.composite
 def risk_limits(draw):
     a = BASE.account.model_copy(update=dict(
@@ -92,7 +91,6 @@ def ctx_for(account, **kw):
     return RiskContext(**base)
 
 
-
 @given(st.floats(0, 1), st.floats(0.01, 1e4), st.floats(0.01, 1e4))
 def test_kelly_is_positive_exactly_when_confidence_beats_break_even(p, up, down):
     break_even = down / (up + down)
@@ -112,7 +110,6 @@ def test_kelly_grows_with_confidence(a, b, up, down):
 def test_kelly_without_upside_or_downside_is_zero(p, bad, other):
     assert kelly_risk_fraction(p, bad, other) == 0.0
     assert kelly_risk_fraction(p, other, bad) == 0.0
-
 
 
 @given(proposals(), accounts(), adv, risk_limits())
@@ -172,7 +169,6 @@ def test_nothing_is_sized_for_an_account_without_equity(p, equity, avg_volume, l
     assert isinstance(size_order("d1", p, broke, avg_volume, limits), str)
 
 
-
 price = st.floats(0.01, 1e5)
 
 
@@ -214,7 +210,6 @@ def test_a_disabled_trail_never_moves_a_stop(entry, initial, current, last, ex):
     off = ex.model_copy(update={"trailing_stops": False})
     assert trailed_stop(entry, initial, current, last, off) is None
     assert trailed_stop_short(entry, initial, current, last, off) is None
-
 
 
 @st.composite
@@ -271,7 +266,6 @@ def test_shorting_is_blocked_unless_the_limits_permit_it(order, account):
     assert not BASE.live_trading.permit_shorting
     d = evaluate(order, "ETF", 10, ctx_for(account), BASE, UNIVERSE, Events())
     assert not d.approved and "long_only" in d.failed_checks
-
 
 
 @st.composite

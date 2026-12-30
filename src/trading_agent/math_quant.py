@@ -106,7 +106,6 @@ def moving_average_crossover(
     )
 
 
-
 @dataclass(frozen=True)
 class DispersionMetrics:
     range_abs: float               # X_max - X_min
@@ -164,7 +163,6 @@ def dispersion_metrics(values: Sequence[float]) -> DispersionMetrics:
         standard_deviation=round(sigma, 4),
         std_dev_pct=round(sigma_pct, 2),
     )
-
 
 
 def bayes_posterior_probability(
@@ -268,7 +266,6 @@ def monte_carlo_trade_simulation(
     )
 
 
-
 def portfolio_variance(weights: Sequence[float] | np.ndarray, cov_matrix: np.ndarray) -> float:
     """Portfolio variance: w^T * Sigma * w."""
     w = np.asarray(weights, dtype=float)
@@ -316,7 +313,6 @@ def matrix_properties(matrix: np.ndarray) -> MatrixProperties:
         is_invertible=is_invertible,
         condition_number=round(cond, 2),
     )
-
 
 
 @dataclass(frozen=True)
@@ -370,7 +366,6 @@ def linear_regression(series: Sequence[float]) -> LinearRegressionResult:
         predicted_next=round(predicted_next, 4),
         slope_annualized_pct=round(ann_slope_pct, 2),
     )
-
 
 
 @dataclass(frozen=True)

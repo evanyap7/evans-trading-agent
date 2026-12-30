@@ -168,7 +168,6 @@ class Ledger:
             "SELECT 1 FROM events WHERE kind=? AND decision_id=? LIMIT 1", (kind, decision_id)
         ).fetchone() is not None
 
-
     def add_evidence(self, cycle_id: str, ev: Evidence) -> None:
         payload = _canonical(ev.payload)
         self.db.execute(
@@ -196,7 +195,6 @@ class Ledger:
 
     def set_pending_status(self, decision_id: str, status: str) -> None:
         self.db.execute("UPDATE pending_actions SET status=? WHERE decision_id=?", (status, decision_id))
-
 
     def upsert_order(self, **o: Any) -> None:
         now = utcnow().isoformat()
@@ -293,7 +291,6 @@ class Ledger:
         self.db.execute("UPDATE trades SET status='CLOSED', closed_at=?, exit_reason=? WHERE decision_id=?",
                         (utcnow().isoformat(), reason, decision_id))
         self.append("trade_closed", {"reason": reason}, decision_id=decision_id)
-
 
     def snapshot_equity(self, ts: datetime, trading_date: date, equity: float, sweep_pnl: float = 0.0) -> None:
         self.db.execute("INSERT INTO equity_snapshots (ts, trading_date, equity, sweep_pnl) VALUES (?,?,?,?)",

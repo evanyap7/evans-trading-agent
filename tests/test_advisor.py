@@ -95,8 +95,6 @@ def test_dry_run_writes_nothing(monkeypatch):
     assert ledger.events() == []
 
 
-
-
 class FakeResp:
     def __init__(self, code: int, body: dict | None = None):
         self.status_code, self._body, self.text = code, body or {}, str(body)
