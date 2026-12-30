@@ -125,7 +125,7 @@ class Ledger:
         if "sweep_pnl" not in {r["name"] for r in self.db.execute("PRAGMA table_info(equity_snapshots)")}:
             self.db.execute("ALTER TABLE equity_snapshots ADD COLUMN sweep_pnl REAL NOT NULL DEFAULT 0")
 
-    # -- append-only event log ------------------------------------------------
+    # append-only event log
 
     def append(self, kind: str, payload: dict, decision_id: str | None = None, client_order_id: str | None = None) -> str:
         ts = utcnow().isoformat()
@@ -168,7 +168,6 @@ class Ledger:
             "SELECT 1 FROM events WHERE kind=? AND decision_id=? LIMIT 1", (kind, decision_id)
         ).fetchone() is not None
 
-    # -- evidence ---------------------------------------------------------------
 
     def add_evidence(self, cycle_id: str, ev: Evidence) -> None:
         payload = _canonical(ev.payload)
@@ -184,7 +183,7 @@ class Ledger:
         rows = self.db.execute("SELECT evidence_id, symbol FROM evidence")
         return {r["evidence_id"]: r["symbol"] for r in rows}
 
-    # -- pending entries (research -> execution handoff: OPEN and CLOSE requests) --------------------------
+    # research -> execution handoff: OPEN and CLOSE requests
 
     def add_pending_action(self, decision_id: str, cycle_id: str, proposal_json: str) -> None:
         self.db.execute(
@@ -198,7 +197,6 @@ class Ledger:
     def set_pending_status(self, decision_id: str, status: str) -> None:
         self.db.execute("UPDATE pending_actions SET status=? WHERE decision_id=?", (status, decision_id))
 
-    # -- orders -----------------------------------------------------------------
 
     def upsert_order(self, **o: Any) -> None:
         now = utcnow().isoformat()
@@ -248,7 +246,7 @@ class Ledger:
         ).fetchall()
         return sum(1 for r in rows if to_trading_date(datetime.fromisoformat(r["created_at"])) == trading_date)
 
-    # -- trades (system-opened positions) ---------------------------------------
+    # system-opened positions
 
     def open_trade(self, decision_id: str, symbol: str, quantity: float, entry_price: float,
                    stop_loss: float, take_profit: float, time_stop_date: date,
@@ -296,7 +294,6 @@ class Ledger:
                         (utcnow().isoformat(), reason, decision_id))
         self.append("trade_closed", {"reason": reason}, decision_id=decision_id)
 
-    # -- equity -----------------------------------------------------------------
 
     def snapshot_equity(self, ts: datetime, trading_date: date, equity: float, sweep_pnl: float = 0.0) -> None:
         self.db.execute("INSERT INTO equity_snapshots (ts, trading_date, equity, sweep_pnl) VALUES (?,?,?,?)",

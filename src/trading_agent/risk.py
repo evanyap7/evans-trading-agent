@@ -77,7 +77,6 @@ def evaluate(order: SizedOrder, instrument_type: str, holding_period_days: int, 
         else:
             checks["price_collar"] = q is not None and q.ask > 0 and order.limit_price <= q.ask * (1 + ex.price_collar_pct / 100)
 
-    # Exposure calculations: separate long and short
     long_committed = sum(r.quantity * r.price for r in ctx.open_risks if r.quantity > 0)
     short_committed = sum(abs(r.quantity) * r.price for r in ctx.open_risks if r.quantity < 0)
     sector_committed = sum(abs(r.quantity) * r.price for r in ctx.open_risks

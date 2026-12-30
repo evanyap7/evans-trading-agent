@@ -174,7 +174,6 @@ def main(argv: list[str] | None = None) -> None:
                        help="park idle cash in this ETF (e.g. SPYM, SGOV), overriding cash_sweep in the config")
     sweep.add_argument("--no-sweep", action="store_true", help="leave idle cash uninvested, whatever the config says")
     bt.add_argument("--out", type=Path, default=None, help="directory for summary.json, trades.csv, equity.csv")
-    # Databento institutional market data commands
     db_p = sub.add_parser("databento", help="inspect Databento market data connection, datasets, and query costs")
     db_sub = db_p.add_subparsers(dest="db_cmd", required=True)
     db_sub.add_parser("probe", help="check Databento API key, connectivity, and dataset catalog")

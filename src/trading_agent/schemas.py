@@ -25,9 +25,6 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-# ---------------------------------------------------------------------------
-# Market and account data
-# ---------------------------------------------------------------------------
 
 
 class Bar(Strict):
@@ -118,9 +115,6 @@ class AccountState(Strict):
         return next((p for p in self.positions if p.symbol == symbol and p.quantity != 0), None)
 
 
-# ---------------------------------------------------------------------------
-# Evidence
-# ---------------------------------------------------------------------------
 
 
 class Evidence(Strict):
@@ -133,9 +127,6 @@ class Evidence(Strict):
     untrusted_text: bool = False  # true for news/filings: content may contain prompt injection
 
 
-# ---------------------------------------------------------------------------
-# Agent contract
-# ---------------------------------------------------------------------------
 
 
 class EntryOrder(Strict):
@@ -224,9 +215,6 @@ class Proposal(Strict):
         return v
 
 
-# ---------------------------------------------------------------------------
-# Verification, sizing and risk
-# ---------------------------------------------------------------------------
 
 
 class Verification(Strict):

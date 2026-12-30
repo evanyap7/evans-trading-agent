@@ -82,9 +82,7 @@ class BaselineMomentumAgent:
         held = {p["symbol"] for p in ctx.positions}
         px_ev = {e.symbol: e for e in ctx.evidence if e.kind == "price_features"}
 
-        # Long candidates: above both SMAs, sorted by 60d momentum descending
         long_candidates = []
-        # Short candidates: below both SMAs, sorted by 60d momentum ascending (most negative first)
         short_candidates = []
         for sym, f in ctx.features.items():
             if sym in held or sym not in ctx.universe or sym not in px_ev:
@@ -100,7 +98,6 @@ class BaselineMomentumAgent:
                 short_candidates.append((ret60, sym))
 
         proposals = []
-        # Long proposals (propose in bull/healthy regime)
         if is_bull_regime:
             def long_idea(sym: str, strategy: str, thesis: str, days: int) -> TradeProposal | None:
                 f = ctx.features[sym]

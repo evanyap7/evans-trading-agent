@@ -36,7 +36,7 @@ EARNINGS_WITHIN_DAYS = 7
 FILING_DAYS = 7
 
 
-# -- data (every fetcher fails soft: a missing source must not kill the digest) ---------------------------------
+# every fetcher fails soft: a missing source must not kill the digest
 
 
 def _edgar() -> tuple[dict, dict[str, int]]:
@@ -87,7 +87,6 @@ def next_earnings(sym: str) -> date | None:
         return None
 
 
-# -- pure logic ----------------------------------------------------------------------------------------------
 
 
 def risk_flags(account: AccountState, earnings: dict[str, date], today: date) -> list[str]:
@@ -134,7 +133,6 @@ def render(account: AccountState, flags: list[str], filings: dict, earnings: dic
     return "\n".join(lines)
 
 
-# -- delivery ----------------------------------------------------------------------------------------------
 
 
 TG_LIMIT = 4000  # Telegram caps a message at 4096 characters
@@ -210,7 +208,6 @@ def alert_failure(stage: str, exc: BaseException) -> None:
     send(f"Advisor FAILED at {stage}: {type(exc).__name__}. No digest today; see state/advisor.err.")
 
 
-# -- orchestration -------------------------------------------------------------------------------------------
 
 
 def run(broker: Any, ledger: Ledger, *, today: date | None = None, dry_run: bool = False, force: bool = False,
