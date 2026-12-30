@@ -60,7 +60,7 @@ The agent only proposes `OPEN`, `CLOSE` or `NO_TRADE`. Deterministic code verifi
 | Audit | Append-only, hash-chained SQLite ledger with a tamper check |
 | Fail-safe | Reconciliation, auto and manual kill switch, drawdown breaker |
 
-About 8,200 lines of Python and **299 tests**, run offline in CI on every push.
+About 8,000 lines of Python and **299 tests**, run offline in CI on every push.
 
 ## Portfolio advisor (read-only)
 
